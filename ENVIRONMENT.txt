@@ -1,0 +1,15 @@
+Environment
+Replay command (README.md): uv run --no-project --python 3.12 --with python-flint==0.7.1 python3 -I -B code/verify.py
+(Python 3.12 with python-flint 0.7.1; exact integer and rational arithmetic). Every script that carries a proof obligation
+refuses to run under python -O. Point certificates: code/point_eval.cpp compiled with a C++17 compiler and GMP, then
+code/replay_points.py. Paper: tectonic 0.17.0 (manuscript.tex uses pgfplots). Not formalised: there are no proof-assistant
+files in this release.
+Release replay (17 December 2026, macOS on Apple silicon, one thread, uv 0.10.4): CPython 3.12.11 with python-flint 0.7.1;
+Apple clang with GMP 6.3. The default verifier and all five point certificates reproduced the shipped results byte for byte
+(REPLAY_RECEIPT.md).
+Optional --full mode (N = 24 and 28; about 43 minutes and 3.1 GB peak memory): not part of the release replay or of CI.
+CI: GitHub runner ubuntu-24.04 with uv 0.10.4, Python 3.12, python-flint 0.7.1, g++ and libgmp-dev from the runner's package
+archive. It checks SHA256SUMS, runs code/verify.py and the point replay with assertions enabled (never -O), and requires
+results/ to be unchanged afterwards (git diff). No result file contains a timing line (timings go to the console only and are
+not compared). CI also checks that every checking script refuses -O and that an altered polynomial coefficient is rejected.
+Not a locked container.

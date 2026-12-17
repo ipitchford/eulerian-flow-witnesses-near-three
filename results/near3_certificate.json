@@ -1,0 +1,15 @@
+{
+ "N": 12,
+ "all_checks_passed": true,
+ "closure_at_start": 155520,
+ "closure_eigenvalue_at_k": "17",
+ "h_lower": "-4.066518",
+ "h_upper": "-4.009035",
+ "k": 3,
+ "lambda_lower": "-19.311305",
+ "lambda_upper": "-19.311304",
+ "other_spectrum_radius_upper": "17.000001",
+ "radius": "1/1000000000000",
+ "remainder_constant_upper": 759343900,
+ "rho": "171/10"
+}

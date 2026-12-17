@@ -1,0 +1,26 @@
+{
+ "k=2 q=k+1e-12": {
+  "first_negative_T": 47,
+  "parity_of_negatives": [
+   1
+  ]
+ },
+ "k=2 q=k-1e-12": {
+  "first_negative_T": 48,
+  "parity_of_negatives": [
+   0
+  ]
+ },
+ "k=3 q=k+1e-12": {
+  "first_negative_T": 300,
+  "parity_of_negatives": [
+   0
+  ]
+ },
+ "k=3 q=k-1e-12": {
+  "first_negative_T": 301,
+  "parity_of_negatives": [
+   1
+  ]
+ }
+}

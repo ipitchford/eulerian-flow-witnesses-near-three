@@ -1,0 +1,5 @@
+negative control rejected (basis entry perturbed by 1%): CERTIFICATE CHECK FAILED: perturbation too large
+negative control rejected (isolated eigenvalue centre halved): CERTIFICATE CHECK FAILED: perturbation too large
+negative control rejected (remainder radius below the subdominant spectrum): CERTIFICATE CHECK FAILED: rho does not separate lambda from the rest
+negative control rejected (radius around k enlarged to 1e-3): CERTIFICATE CHECK FAILED: perturbation too large
+all negative controls rejected

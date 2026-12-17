@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "How large must a flow obstruction be near three? Eulerian witnesses with negative flow polynomial, logarithmic size bounds, and the random-cluster bunkbed problem"
+abstract: "Unrefereed research candidate. The bunkbed inequality says that, in a graph doubled into two layers, a vertex is at least as likely to be connected to another vertex on its own layer as to that vertex's copy on the other layer. For the random-cluster model with cluster weight q it holds at q = 2 and fails on a window around it; which q are universally valid is an open problem of Ayyer, Linusson and Ravichandran. An earlier Evidence Press release (https://doi.org/10.5281/zenodo.23063182) reduced failure at a given q > 1 to finding one connected loopless Eulerian graph (all degrees even) whose flow polynomial is negative at q. At an integer q the flow polynomial counts flows and is never negative, so witnesses close to 3 must be finely balanced. This paper certifies such witnesses and measures how large they must be. Theorem 1 (certified range): for every q in [2.75, 3.8] except 3, and at q = 3.9, 3.95, 3.99, 4.01 and 4.05, some simple 4-regular 4-edge-connected graph has a negative flow polynomial. Assuming the transfer theorem of the earlier release, the random-cluster bunkbed inequality fails at all these q, for every edge probability p. Theorem 2 (witness size near three): writing nu_4(q) for the least number of vertices of a connected loopless Eulerian graph of maximum degree four with negative flow polynomial at q, nu_4(q) = Theta(log 1/|q-3|), with explicit constants on 0 < |q-3| <= 10^-12: each factor of ten closer to 3 costs at least nearly one more vertex and at most about 19. Theorem 3 (witness size near two): the same order, Theta(log 1/|q-2|), as q approaches 2. Theorem 4 (exact counts): at q = 2 and q = 3 the sum of flow polynomials over the whole graph family is a single exponential, A_{N,T}(2) = (N-1)^T (N-1)!! and A_{N,T}(3) = 6^{N/4} (N/2)! (3N/2-1)^T. At q = 4 and 5 the family sum is not a single exponential for the cases computed (N <= 20; Proposition 5). Scope: Nothing is proved at q = 3; flow-polynomial methods cannot prove failure at an integer. No continuous range beyond 3.8 is certified; only five points between 3.8 and 4.05. The size bounds concern the auxiliary Eulerian flow graph of maximum degree four, not the much larger bunkbed graph produced by the transfer; the leading constants differ by a factor of about 20. No explicit witness graph is written down. All bunkbed conclusions depend on the unrefereed transfer theorem of https://doi.org/10.5281/zenodo.23063182. Assurance: AI-assisted; internally checked; not peer reviewed; not formalised in a proof assistant. The theorems are proved in the paper; the interval and point certificates and the near-integer spectral certificates are exact rational or integer computations. Two independent implementations reproduce every interval polynomial (N = 12 to 28), all six sign certificates and all five point values, and a direct enumeration of 131,088 explicit graphs checks the recurrence. Every script that carries a proof obligation refuses to run under python -O. The internal review included an AI-assisted adversarial check of the proofs. At release the frozen package was replayed once from a fresh extraction: the default verifier and the five point certificates reproduced every shipped result byte for byte, and altered copies were rejected."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-17"
+doi: "10.5281/zenodo.25349269"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25349269"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.25349268"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/eulerian-flow-witnesses-near-three"
+url: "https://evidencepress.org/releases/eulerian-flow-witnesses-near-three/"
+license:
+  - CC0-1.0
+  - MIT
+keywords:
+  - "bunkbed inequality"
+  - "random-cluster model"
+  - "flow polynomial"
+  - "Eulerian graphs"
+  - "transfer matrix"
+  - "real flow roots"
+  - "Beraha-Kahane-Weiss"
+  - "certified computation"
+  - "Welsh conjecture"
+preferred-citation:
+  type: article
+  title: "How large must a flow obstruction be near three? Eulerian witnesses with negative flow polynomial, logarithmic size bounds, and the random-cluster bunkbed problem"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.25349269"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"

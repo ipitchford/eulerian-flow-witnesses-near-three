@@ -1,0 +1,11 @@
+{"N": 4, "T": 0, "histories": 3, "equal": true}
+{"N": 4, "T": 1, "histories": 9, "equal": true}
+{"N": 4, "T": 2, "histories": 27, "equal": true}
+{"N": 4, "T": 3, "histories": 81, "equal": true}
+{"N": 4, "T": 4, "histories": 243, "equal": true}
+{"N": 8, "T": 0, "histories": 105, "equal": true}
+{"N": 8, "T": 1, "histories": 735, "equal": true}
+{"N": 8, "T": 2, "histories": 5145, "equal": true}
+{"N": 12, "T": 0, "histories": 10395, "equal": true}
+{"N": 12, "T": 1, "histories": 114345, "equal": true}
+{"total_histories": 131088, "all_equal": true}

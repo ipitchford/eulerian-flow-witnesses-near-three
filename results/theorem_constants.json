@@ -1,0 +1,48 @@
+{
+ "k=3": {
+  "remainder_constant_C": 759343900,
+  "h_abs_lower_used": "4",
+  "lambda_abs_lower_used": "193/10",
+  "rho": "171/10",
+  "ratio": "193/171",
+  "at_distance_1e-12": {
+   "q=k+1e-12": {
+    "L": 385.805,
+    "certified_T": 386,
+    "parity": "even",
+    "upper_bound_vertices": 389,
+    "lower_bound_vertices": 11
+   },
+   "q=k-1e-12": {
+    "L": 385.805,
+    "certified_T": 387,
+    "parity": "odd",
+    "upper_bound_vertices": 390,
+    "lower_bound_vertices": 11
+   }
+  }
+ },
+ "k=2": {
+  "remainder_constant_C": 2477144,
+  "h_abs_lower_used": "37",
+  "lambda_abs_lower_used": "45/2",
+  "rho": "20",
+  "ratio": "9/8",
+  "at_distance_1e-12": {
+   "q=k+1e-12": {
+    "L": 328.933,
+    "certified_T": 329,
+    "parity": "odd",
+    "upper_bound_vertices": 332,
+    "lower_bound_vertices": 13
+   },
+   "q=k-1e-12": {
+    "L": 328.933,
+    "certified_T": 330,
+    "parity": "even",
+    "upper_bound_vertices": 333,
+    "lower_bound_vertices": 13
+   }
+  }
+ }
+}

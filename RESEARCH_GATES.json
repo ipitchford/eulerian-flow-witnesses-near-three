@@ -1,0 +1,181 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 17 December 2026 for 0.1.0-candidate from the internal domain review (17 December 2026), the public review record REVIEW.md and Sections 1.6, 9 and 11 of the paper. It records scrutiny performed, not historical priority; a negative search is not proof of novelty.",
+ "contributionMap": [
+  {
+   "claim": "Theorem 1: for every q in [2.75, 3.8] except 3, and at q = 3.9, 3.95, 3.99, 4.01, 4.05, some simple 4-regular 4-edge-connected graph has a negative flow polynomial; conditionally on the transfer theorem of 10.5281/zenodo.23063182, the random-cluster bunkbed inequality fails there for every p",
+   "unit": "statement",
+   "paperLocation": "abstract; Section 1.3, Theorem 1; Sections 2, 5 and 7, Tables 3 and 4",
+   "searches": [
+    {
+     "date": "2026-12-17",
+     "corpus": "arXiv:2509.18788v1 (read in full); Dong survey arXiv:2007.05195; Crossref and DataCite records of all cited works; the Evidence Press catalogue (feed.json); internal domain review, 17 December 2026 (private input, not shipped)",
+     "query": "negative flow polynomial values of Eulerian graphs between 2.764 and 4; random-cluster bunkbed inequality for q above 2; real flow roots of 4-regular graphs"
+    },
+    {
+     "date": "2026-12-17",
+     "corpus": "Beraha-Kahane-Weiss (1975); Jacobsen and Salas (2013); Chang and Shrock (2003); Perrett and Thomassen (2018); Sokal (2004); internal domain review, 17 December 2026 (private input, not shipped)",
+     "query": "transfer-matrix accumulation of flow or chromatic roots near an integer; number of transfer steps needed near a simple zero; planar chromatic roots of bipartite duals"
+    }
+   ],
+   "closestPriorWork": "the earlier Evidence Press releases 10.5281/zenodo.23063182 (transfer theorem; exclusion up to 2.764) and 10.5281/zenodo.25091140 (socket-sum method on cubic graphs, above six); Perrett and Thomassen (2018) on density of planar chromatic roots, which does not give a sign at every prescribed q; parameters first set out in an unpublished note supplied to Evidence Press",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "the targeted search found no source giving negative Eulerian flow values throughout (2.764, 3.8); not exhaustive; no priority claim"
+  },
+  {
+   "claim": "Theorems 2 and 3: nu_4(q) = Theta(log 1/|q-3|) and Theta(log 1/|q-2|) with explicit constants on 0 < |q-k| <= 10^-12, for connected loopless Eulerian graphs of maximum degree four",
+   "unit": "statement",
+   "paperLocation": "Section 1.3, Theorems 2 and 3; Sections 4 to 6; Appendix A",
+   "searches": [
+    {
+     "date": "2026-12-17",
+     "corpus": "Beraha-Kahane-Weiss (1975); Jacobsen and Salas (2013); Chang and Shrock (2003); Perrett and Thomassen (2018); Sokal (2004); internal domain review, 17 December 2026 (private input, not shipped)",
+     "query": "transfer-matrix accumulation of flow or chromatic roots near an integer; number of transfer steps needed near a simple zero; planar chromatic roots of bipartite duals"
+    }
+   ],
+   "closestPriorWork": "Beraha, Kahane and Weiss (1975) and Jacobsen and Salas (2013): the spectral mechanism, whose error analysis already implies a logarithmic number of transfer steps near a simple zero (upper half)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the upper bound is the known mechanism made explicit and uniform for the Eulerian class; the matching lower bound is an elementary mean-value estimate; credited in the paper"
+  },
+  {
+   "claim": "Theorem 4 and Proposition 5: A_{N,T}(2) = (N-1)^T (N-1)!!, A_{N,T}(3) = 6^{N/4} (N/2)! (3N/2-1)^T; at q = 4, 5 the family sum is not a single exponential for N <= 20",
+   "unit": "statement",
+   "paperLocation": "Section 3",
+   "searches": [
+    {
+     "date": "2026-12-17",
+     "corpus": "arXiv:2509.18788v1 (read in full); Dong survey arXiv:2007.05195; Crossref and DataCite records of all cited works; the Evidence Press catalogue (feed.json); internal domain review, 17 December 2026 (private input, not shipped)",
+     "query": "negative flow polynomial values of Eulerian graphs between 2.764 and 4; random-cluster bunkbed inequality for q above 2; real flow roots of 4-regular graphs"
+    },
+    {
+     "date": "2026-12-17",
+     "corpus": "Beraha-Kahane-Weiss (1975); Jacobsen and Salas (2013); Chang and Shrock (2003); Perrett and Thomassen (2018); Sokal (2004); internal domain review, 17 December 2026 (private input, not shipped)",
+     "query": "transfer-matrix accumulation of flow or chromatic roots near an integer; number of transfer steps needed near a simple zero; planar chromatic roots of bipartite duals"
+    }
+   ],
+   "closestPriorWork": "classical counting of nowhere-zero Z_k flows (Tutte 1954) and of Eulerian orientations (Schrijver 1983; Jaeger, Vertigan and Welsh 1990)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "a short counting proof from classical facts; Proposition 5 is an exact computation for N <= 20 only"
+  },
+  {
+   "claim": "Lemma 7: a minimal negative witness for q > 2 can be taken simple, 4-regular and 4-edge-connected",
+   "unit": "method",
+   "paperLocation": "Section 5",
+   "searches": [
+    {
+     "date": "2026-12-17",
+     "corpus": "arXiv:2509.18788v1 (read in full); Dong survey arXiv:2007.05195; Crossref and DataCite records of all cited works; the Evidence Press catalogue (feed.json); internal domain review, 17 December 2026 (private input, not shipped)",
+     "query": "negative flow polynomial values of Eulerian graphs between 2.764 and 4; random-cluster bunkbed inequality for q above 2; real flow roots of 4-regular graphs"
+    }
+   ],
+   "closestPriorWork": "standard deletion-contraction and edge-cut identities for flow polynomials (Tutte; Jackson; Dong survey)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "standard identities assembled here"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "A. Ayyer, S. Linusson and M. Ravichandran, The bunkbed problem and the random cluster model, arXiv:2509.18788v1",
+   "usedFor": "the parameter problem and the known window of failure",
+   "readWhat": "Problem 1.4, Theorems 1.5 and 1.6 (whole paper read)",
+   "evidenceLocator": "https://doi.org/10.48550/arXiv.2509.18788",
+   "date": "2026-12-17"
+  },
+  {
+   "citation": "Evidence Press (2026), Flow-polynomial obstructions to the random-cluster bunkbed inequality, version 0.3.1-candidate",
+   "usedFor": "the transfer theorem (Theorem 1.1) and the exclusion up to 2.764",
+   "readWhat": "manuscript: transfer theorem and its proof, including the post-amplification lemma",
+   "evidenceLocator": "https://doi.org/10.5281/zenodo.23063182",
+   "date": "2026-12-17"
+  },
+  {
+   "citation": "Evidence Press (2026), Negative flow polynomials above six",
+   "usedFor": "the socket-sum method and the density and complexity corollaries",
+   "readWhat": "manuscript: socket recurrence, local density theorem and complexity corollary",
+   "evidenceLocator": "https://doi.org/10.5281/zenodo.25091140",
+   "date": "2026-12-17"
+  },
+  {
+   "citation": "F. Dong, A survey on the study of real zeros of flow polynomials, J. Graph Theory 92(4), 2019",
+   "usedFor": "attribution of real flow root results",
+   "readWhat": "arXiv version 2007.05195: sections on 2-edge cuts, Welsh conjecture and Jacobsen-Salas",
+   "evidenceLocator": "https://doi.org/10.1002/jgt.22458",
+   "date": "2026-12-17"
+  },
+  {
+   "citation": "J. L. Jacobsen and J. Salas, Is the five-flow conjecture almost false?, J. Combin. Theory Ser. B 103(4), 2013",
+   "usedFor": "the spectral mechanism near a simple zero",
+   "readWhat": "transfer-matrix construction and error analysis near q = 5",
+   "evidenceLocator": "https://doi.org/10.1016/j.jctb.2013.06.001",
+   "date": "2026-12-17"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "All bunkbed conclusions depend on the unrefereed transfer theorem of 10.5281/zenodo.23063182",
+   "closingQuestion": "Is the transfer theorem correct?",
+   "triedOrSearched": "read in full during this work, including one remark checked against the involution defined there (Section 11, item 1)",
+   "estimatedCost": "weeks of specialist reading",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs external refereeing",
+   "whyNotClosedNow": "stated in the abstract, Theorem 1 and Section 11"
+  },
+  {
+   "limitation": "Nothing is proved at q = 3",
+   "closingQuestion": "Does the bunkbed inequality hold at q = 3?",
+   "triedOrSearched": "flow-polynomial methods cannot give a negative value at an integer (Section 1.1)",
+   "estimatedCost": "research problem",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs a different method",
+   "whyNotClosedNow": "stated in the abstract and Section 11"
+  },
+  {
+   "limitation": "No continuous range beyond 3.8; only five points up to 4.05",
+   "closingQuestion": "Can a punctured neighbourhood of 4 be certified?",
+   "triedOrSearched": "Proposition 5: at q = 4 the family sum is not a single exponential for N <= 20",
+   "estimatedCost": "research problem",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs a new mechanism and much larger N",
+   "whyNotClosedNow": "stated in Section 11"
+  },
+  {
+   "limitation": "Size bounds are for maximum degree four; constants differ by a factor of about 20; no bound on the final bunkbed graph; no explicit witness",
+   "closingQuestion": "What is the sharp constant, the unrestricted order, and the size of the bunkbed counterexample?",
+   "triedOrSearched": "Lemma 8 gives only order sqrt(log 1/delta) for simple graphs without the degree bound; extraction procedure described but not run (Section 8)",
+   "estimatedCost": "days to research problem",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "outside the question posed",
+   "whyNotClosedNow": "stated in Section 11"
+  },
+  {
+   "limitation": "Not peer reviewed; not formalised in a proof assistant; checks were internal and AI-assisted",
+   "closingQuestion": "Can a specialist referee confirm the argument?",
+   "triedOrSearched": "five internal reviewer perspectives, AI-assisted adversarial checks and a second independent implementation of every computation",
+   "estimatedCost": "weeks of specialist reading",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs external refereeing",
+   "whyNotClosedNow": "external review is outside this release"
+  }
+ ],
+ "extensionScout": {
+  "by": "review lead, with the internal AI-assisted review",
+  "date": "2026-12-17",
+  "proposals": [
+   "an analogous result near q = 2",
+   "a closed form at q = 4",
+   "an explicit witness graph",
+   "a size bound for the final bunkbed graph"
+  ],
+  "actions": [
+   "Theorem 3 (done)",
+   "Proposition 5 (tested; fails for N <= 20)",
+   "dropped: the extraction procedure is described but not run (Section 8)",
+   "dropped: needs a quantitative analysis of the upstream construction (Section 11)"
+  ]
+ }
+}

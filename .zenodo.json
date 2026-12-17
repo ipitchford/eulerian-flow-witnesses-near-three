@@ -1,0 +1,135 @@
+{
+ "title": "How large must a flow obstruction be near three? Eulerian witnesses with negative flow polynomial, logarithmic size bounds, and the random-cluster bunkbed problem",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> How large must a flow obstruction be near three? Eulerian witnesses with negative flow polynomial, logarithmic size bounds, and the random-cluster bunkbed problem</p><p><strong>Context.</strong> The bunkbed inequality says that, in a graph doubled into two layers, a vertex is at least as likely to be connected to another vertex on its own layer as to that vertex&#x27;s copy on the other layer. For the random-cluster model with cluster weight q it holds at q = 2 and fails on a window around it; which q are universally valid is an open problem of Ayyer, Linusson and Ravichandran. An earlier Evidence Press release (https://doi.org/10.5281/zenodo.23063182) reduced failure at a given q &gt; 1 to finding one connected loopless Eulerian graph (all degrees even) whose flow polynomial is negative at q. At an integer q the flow polynomial counts flows and is never negative, so witnesses close to 3 must be finely balanced. This paper certifies such witnesses and measures how large they must be.</p><p><strong>Results.</strong> (1) Theorem 1 (certified range): for every q in [2.75, 3.8] except 3, and at q = 3.9, 3.95, 3.99, 4.01 and 4.05, some simple 4-regular 4-edge-connected graph has a negative flow polynomial. Assuming the transfer theorem of the earlier release, the random-cluster bunkbed inequality fails at all these q, for every edge probability p. (2) Theorem 2 (witness size near three): writing nu_4(q) for the least number of vertices of a connected loopless Eulerian graph of maximum degree four with negative flow polynomial at q, nu_4(q) = Theta(log 1/|q-3|), with explicit constants on 0 &lt; |q-3| &lt;= 10^-12: each factor of ten closer to 3 costs at least nearly one more vertex and at most about 19. (3) Theorem 3 (witness size near two): the same order, Theta(log 1/|q-2|), as q approaches 2. (4) Theorem 4 (exact counts): at q = 2 and q = 3 the sum of flow polynomials over the whole graph family is a single exponential, A_{N,T}(2) = (N-1)^T (N-1)!! and A_{N,T}(3) = 6^{N/4} (N/2)! (3N/2-1)^T. At q = 4 and 5 the family sum is not a single exponential for the cases computed (N &lt;= 20; Proposition 5).</p><p><strong>Related work.</strong> This release continues two earlier Evidence Press releases: the transfer theorem and the exclusion window up to 2.764 (https://doi.org/10.5281/zenodo.23063182), and the socket-sum method for negative flow values above six (https://doi.org/10.5281/zenodo.25091140), adapted here from cubic to 4-regular graphs. The spectral mechanism is that of Beraha, Kahane and Weiss and of Jacobsen and Salas, whose analysis already implies a logarithmic number of transfer steps near a simple zero; the points added here are the Eulerian class, a matching lower bound, uniform two-sided constants and an exact counting reason for the vanishing coefficient. The negative values at 4.01 and 4.05 give real flow roots of simple 4-regular graphs in (4, 4.05), counterexamples to Welsh&#x27;s conjecture within the Eulerian class (cubic counterexamples are due to Haggard, Pearce and Royle). The parameters of Theorem 1 were first set out in an unpublished note supplied to Evidence Press. No priority claim is made beyond the specific statements.</p><p><strong>Scope.</strong> Nothing is proved at q = 3; flow-polynomial methods cannot prove failure at an integer. No continuous range beyond 3.8 is certified; only five points between 3.8 and 4.05. The size bounds concern the auxiliary Eulerian flow graph of maximum degree four, not the much larger bunkbed graph produced by the transfer; the leading constants differ by a factor of about 20. No explicit witness graph is written down. All bunkbed conclusions depend on the unrefereed transfer theorem of https://doi.org/10.5281/zenodo.23063182.</p><p><strong>Assurance.</strong> AI-assisted; internally checked; not peer reviewed; not formalised in a proof assistant. The theorems are proved in the paper; the interval and point certificates and the near-integer spectral certificates are exact rational or integer computations. Two independent implementations reproduce every interval polynomial (N = 12 to 28), all six sign certificates and all five point values, and a direct enumeration of 131,088 explicit graphs checks the recurrence. Every script that carries a proof obligation refuses to run under python -O. The internal review included an AI-assisted adversarial check of the proofs. At release the frozen package was replayed once from a fresh extraction: the default verifier and the five point certificates reproduced every shipped result byte for byte, and altered copies were rejected.</p><p><strong>Author and licences.</strong> Author: Anonymous. Text and data: CC0-1.0. Original code: MIT. Cited works are referenced, not redistributed.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-17",
+ "keywords": [
+  "bunkbed inequality",
+  "random-cluster model",
+  "flow polynomial",
+  "Eulerian graphs",
+  "transfer matrix",
+  "real flow roots",
+  "Beraha-Kahane-Weiss",
+  "certified computation",
+  "Welsh conjecture"
+ ],
+ "notes": "Text and data CC0-1.0 (LICENSE); original code MIT (LICENSE-CODE).",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/eulerian-flow-witnesses-near-three/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/eulerian-flow-witnesses-near-three/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.5281/zenodo.23063182",
+   "relation": "continues",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.5281/zenodo.25091140",
+   "relation": "continues",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.48550/arXiv.2509.18788",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1073/pnas.72.11.4209",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1023/A:1023836311251",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.5281/zenodo.25114707",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1002/jgt.22458",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.5281/zenodo.23063182",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.5281/zenodo.25091140",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1073/pnas.2420725122",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1145/1824801.1824802",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.ejc.2025.104188",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s00022-003-1694-y",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.jctb.2013.06.001",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1017/S0305004100068936",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1017/S0963548318000184",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/BF02579193",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1017/S0963548303006023",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.4153/CJM-1954-010-9",
+   "relation": "references",
+   "scheme": "doi"
+  }
+ ],
+ "doi": "10.5281/zenodo.25349269"
+}

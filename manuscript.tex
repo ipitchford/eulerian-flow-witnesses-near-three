@@ -1,0 +1,562 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[british]{babel}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Uset}{\mathcal U_p}
+\newcommand{\wmin}{\nu_4}
+
+\title{How large must a flow obstruction be near three?\\[4pt]
+\large Eulerian witnesses with negative flow polynomial, logarithmic size bounds,\\
+and the random-cluster bunkbed problem}
+\author{Anonymous}
+\date{17 December 2026\\[2pt]\small Version 0.1.0-candidate\quad DOI~\href{https://doi.org/10.5281/zenodo.25349269}{10.5281/zenodo.25349269}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The bunkbed inequality says that, in a graph doubled into two layers, a vertex is at least as likely to be connected to another vertex on its own layer as to that vertex's copy on the other layer. For the random-cluster model with cluster weight $q$ it is known to hold at $q=2$ and to fail on a window of values around it; which values of $q$ are universally valid is an open problem of Ayyer, Linusson and Ravichandran. An earlier release reduced failure at a given $q>1$ to finding one connected loopless Eulerian multigraph whose flow polynomial is negative at $q$. We certify such graphs, which can be taken simple, $4$-regular and $4$-edge-connected, for every $q\in[2.75,3.8]\setminus\{3\}$ and at $q=3.9,3.95,3.99,4.01,4.05$, so the bunkbed inequality fails at all these values, conditionally on that earlier transfer theorem. We then ask how large such a graph must be. Writing $\wmin(q)$ for the least number of vertices of a connected loopless Eulerian multigraph of maximum degree four with negative flow polynomial at $q$, we prove $\wmin(q)=\Theta(\log(1/|q-3|))$ as $q\to3$, with explicit constants on $0<|q-3|\le10^{-12}$, and the same order $\Theta(\log(1/|q-2|))$ as $q\to2$. The reason is an exact count: at $q=2$ and $q=3$ the averaged flow polynomial of our graph family is a pure exponential, so a faster alternating mode is switched off exactly at the integer and switches on in proportion to the distance from it. The bounds concern the auxiliary flow graph, not the final bunkbed graph, and nothing is claimed at $q=3$ itself.
+
+\smallskip\noindent\textbf{Status.} AI-assisted research; internally checked, including two independent implementations of every computation; not peer reviewed; not formalised in a proof assistant. The bunkbed consequences depend on an unrefereed transfer theorem \cite{EP-bunkbed}.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+\paragraph{Goal of this section.} We explain the problem, who meets it, what is proved here and what is not, and how the paper is organised.
+
+\subsection{The problem in plain terms}
+
+Take a finite graph $G$ and make two copies of it, a lower and an upper layer, joined by a ``post'' between each vertex and its copy. This is the \emph{full bunkbed} $G\square K_2$. Keep each edge with some probability and ask which vertices end up connected. The bunkbed inequality asserts that a vertex $u$ on the lower layer is at least as likely to reach $v$ on the lower layer as to reach the copy of $v$ on the upper layer. It sounds obvious (the upper copy is ``further away''), it was believed for decades, and it is false for ordinary percolation \cite{Hollom2025,GPZ2025}.
+
+The random-cluster model adds a weight $q>0$ per connected component; $q=1$ is ordinary percolation and $q=2$ corresponds to the Ising model. Ayyer, Linusson and Ravichandran asked for which parameters the inequality holds \cite[Problem~1.4]{ALR2025}. It holds at $q=2$ by H\"aggstr\"om's theorem \cite{Haggstrom2003} and fails for $0.56<q<1.43$ \cite[Theorem~1.6]{ALR2025}. A suggestion attributed to Sokal is that it holds at integers $q\ge2$ and fails at non-integers $q>2$ \cite[footnote~3 of the author version]{GPZ2025}.
+
+\paragraph{Who meets this.} Probabilists who use correlation inequalities in random-cluster and Potts models need to know where such comparison inequalities can be trusted. People who search by computer for counterexamples need to know how large a counterexample must be, so that they know when a search is hopeless. Researchers on flow and chromatic polynomials meet the same objects as ``negative values'' and ``real roots'' of graph polynomials.
+
+\paragraph{The route through flow polynomials.} An earlier Evidence Press release proved a transfer theorem \cite[Theorem~1.1]{EP-bunkbed}: if a connected loopless multigraph $\Gamma$ with all degrees even has flow polynomial $F_\Gamma(q)<0$ for some $q>1$, then for every edge probability $p\in(0,1)$ some finite connected simple graph violates the bunkbed inequality at $(p,q)$. Using it, that release showed that the only universally valid $q$ in $[\alpha,2.764]$ is $q=2$, where $\alpha\approx0.7874$. So the parameter problem above $2.764$ becomes a question about negative values of flow polynomials of \emph{Eulerian} graphs (graphs with all degrees even).
+
+\paragraph{The obstruction at integers.} At an integer $k\ge2$, $F_\Gamma(k)$ counts nowhere-zero flows with values in $\mathbb Z/k\mathbb Z$, so it is never negative; for an Eulerian graph it is at least $k-1$. Hence negative flow values can be found arbitrarily close to $3$ but never at $3$, and any witness near $3$ must be ``fine-tuned''. This paper measures how large that fine-tuning forces the witness to be.
+
+\subsection{The results in words}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{A certified range.} For every $q$ in $[2.75,3.8]$ except $3$, and at five points between $3.9$ and $4.05$, some simple $4$-regular, $4$-edge-connected graph has a negative flow polynomial (Theorem~\ref{thm:range}). With the transfer theorem, the bunkbed inequality fails at all these $q$, for every $p$.
+\item \textbf{Witnesses near $3$ must grow, but only logarithmically.} Within graphs of maximum degree four, the smallest witness at distance $\delta$ from $3$ has between about $\log(1/\delta)/\log 12$ and about $\log(1/\delta)/\log(193/171)$ vertices (Theorem~\ref{thm:size3}). In decimal terms: each factor of ten closer to $3$ costs at least nearly one more vertex and at most about $19$ more.
+\item \textbf{The same holds near $2$} (Theorem~\ref{thm:size2}), with a different and much faster negative mode.
+\item \textbf{The reason is an exact count} (Theorem~\ref{thm:integer}): the sum of flow polynomials over our whole graph family equals a single exponential at $q=2$ and at $q=3$. At $q=4$ the family sum is not a single exponential for any $N\le20$ that we computed (Proposition~\ref{prop:four}), which is one reason the method does not yet reach $4$.
+\end{enumerate}
+
+\paragraph{What is not claimed.} Nothing is proved at $q=3$; the method cannot prove failure at an integer. No continuous range beyond $3.8$ is certified. The size bounds concern the Eulerian flow graph, not the (much larger) bunkbed graph produced by the transfer. The constants are not sharp. No explicit large witness graph is written down.
+
+\subsection{Main theorems}\label{sec:main}
+
+For a multigraph $H=(V,E)$ (loops allowed, a loop counting twice in a degree) let $\kappa(B)$ be the number of components of $(V,B)$ and
+\begin{equation}\label{eq:flow}
+F_H(q)=\sum_{B\subseteq E}(-1)^{|E|-|B|}\,q^{|B|-|V|+\kappa(B)} .
+\end{equation}
+For $q>1$ let
+\begin{equation}\label{eq:nu}
+\wmin(q)=\min\bigl\{|V(H)| : H \text{ connected, loopless, all degrees even},\ \Delta(H)\le4,\ F_H(q)<0\bigr\},
+\end{equation}
+with $\min\emptyset=+\infty$.
+
+\begin{theorem}[Certified range]\label{thm:range}
+For every $q\in[2.75,3.8]\setminus\{3\}$, and for $q\in\{3.9,\,3.95,\,3.99,\,4.01,\,4.05\}$, there is a connected simple $4$-regular $4$-edge-connected graph $H$ with $F_H(q)<0$. Consequently, assuming the transfer theorem of \cite{EP-bunkbed}, for each such $q$ and every $p\in(0,1)$ some finite connected simple graph violates the random-cluster bunkbed inequality at $(p,q)$; the graph may depend on $p$ and $q$.
+\end{theorem}
+
+Write $\Uset$ for the set of $q>0$ at which the inequality holds for every finite graph at edge probability $p$. Combined with \cite{EP-bunkbed}, Theorem~\ref{thm:range} gives, for every $p\in(0,1)$ and conditionally on that release,
+\begin{equation}\label{eq:window}
+\{2\}\subseteq \Uset\cap[\alpha,3.8]\subseteq\{2,3\}.
+\end{equation}
+
+\begin{theorem}[Witness size near three]\label{thm:size3}
+Let $0<\delta=|q-3|\le10^{-12}$. Then $\wmin(q)$ is finite, it is unchanged if $H$ is required to be simple, $4$-regular and $4$-edge-connected, and
+\begin{equation}\label{eq:size3}
+\delta\,(\wmin+1)\,[4(3+\delta)]^{\wmin}>2,
+\qquad
+\wmin(q)\le\Bigl\lfloor\frac{\log\bigl(759343900/(4\delta)\bigr)}{\log(193/171)}\Bigr\rfloor+5 .
+\end{equation}
+In particular $\wmin(q)=\Theta(\log(1/|q-3|))$ as $q\to3$ from either side.
+\end{theorem}
+
+\begin{theorem}[Witness size near two]\label{thm:size2}
+Let $0<\delta=|q-2|\le10^{-12}$. Then $\wmin(q)$ is finite and
+\begin{equation}\label{eq:size2}
+\delta\,(\wmin+1)\,[4(2+\delta)]^{\wmin}>1,
+\qquad
+\wmin(q)\le\Bigl\lfloor\frac{\log\bigl(2477144/(37\delta)\bigr)}{\log(9/8)}\Bigr\rfloor+5 .
+\end{equation}
+For $q>2$ the minimum is unchanged if $H$ is required to be simple, $4$-regular and $4$-edge-connected. In particular $\wmin(q)=\Theta(\log(1/|q-2|))$ as $q\to2$ from either side.
+\end{theorem}
+
+\begin{theorem}[Exact counts at two and three]\label{thm:integer}
+For the graph family $\mathcal H_{N,T}$ of Section~\ref{sec:family} and the sum $A_{N,T}(q)=\sum_{H\in\mathcal H_{N,T}}F_H(q)$, for every multiple $N\ge4$ of four and every $T\ge0$,
+\begin{equation}\label{eq:integer}
+A_{N,T}(2)=(N-1)^T\,(N-1)!!,\qquad A_{N,T}(3)=6^{N/4}\,(N/2)!\,\bigl(\tfrac{3N}{2}-1\bigr)^T .
+\end{equation}
+Moreover the closure vector is an eigenvector of the transfer matrix at $q=2$ and $q=3$ (equation~\eqref{eq:eigvec}).
+\end{theorem}
+
+\subsection{The idea in one paragraph}\label{sec:heuristic}
+
+We never look at a single graph. Instead we add up the flow polynomials of an enormous, precisely described family of $4$-regular graphs built by inserting one vertex at a time (Figure~\ref{fig:round}). Deletion--contraction turns this sum into $A_T=e\,M(q)^T b(q)$ for a small matrix $M(q)$, so it behaves like a sum of exponentials $\sum_i c_i(q)\lambda_i(q)^T$. For $N=12$ the largest eigenvalue in size is negative, $\lambda\approx-19.31$ near $q=3$; if its coefficient were non-zero, the sum would alternate in sign and some member graph would be negative. At exactly $q=3$ the coefficient vanishes, because the sum then counts flows and equals $155520\cdot17^T$, a pure exponential. Just off $3$ the coefficient is proportional to $q-3$, so the negative mode wins once $|q-3|\cdot19.31^T$ exceeds $17^T$, that is after about $\log(1/|q-3|)/\log(19.31/17)$ rounds. Conversely, any witness must have a flow polynomial whose slope is large enough to drop from a positive integer value to below zero over a distance $\delta$; slopes are at most exponential in the number of vertices, which gives the matching lower bound.
+
+\subsection{Contributions and where they are proved}\label{sec:contrib}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{0.34\textwidth}p{0.18\textwidth}p{0.38\textwidth}}
+\toprule
+Claim & Location & Status and origin\\
+\midrule
+Transfer: negative Eulerian flow value $\Rightarrow$ bunkbed failure & \cite[Thm~1.1]{EP-bunkbed} & Earlier unrefereed release; used, not reproved\\
+Socket recurrence \eqref{eq:round}--\eqref{eq:closure} & Section~\ref{sec:family} & Method adapted from \cite{EP-above6}; proved here; checked against $131{,}088$ explicit graphs\\
+Range $[2.75,3.8]\setminus\{3\}$ and five points (Thm~\ref{thm:range}) & Sections~\ref{sec:certs}, \ref{sec:near} & Parameters from an unpublished note supplied to Evidence Press; certificates recomputed twice here\\
+Exact counts (Thm~\ref{thm:integer}) & Section~\ref{sec:integer} & New here (to our knowledge); short counting proof\\
+No pure exponential at $q=4,5$ (Prop.~\ref{prop:four}) & Section~\ref{sec:integer} & Exact computation, $N\le20$ only\\
+Near-integer spectral lemma (Lemma~\ref{lem:spectral}) & Section~\ref{sec:near}, Appendix~\ref{app:contour} & Exact rational certificate; mechanism is that of \cite{BKW1975,JacobsenSalas2013}\\
+Structural reduction (Lemma~\ref{lem:reduce}) & Section~\ref{sec:reduce} & Standard identities assembled here\\
+Lower bound (Lemma~\ref{lem:lower}) & Section~\ref{sec:size} & Elementary; holds near every integer\\
+Size theorems (Thms~\ref{thm:size3}, \ref{thm:size2}) & Section~\ref{sec:size} & New here (to our knowledge); constants not sharp\\
+Bunkbed window \eqref{eq:window} & Section~\ref{sec:main} & Conditional on \cite{EP-bunkbed}\\
+\bottomrule
+\end{tabular}
+\caption{Claims, where they are proved, and their status.}\label{tab:claims}
+\end{table}
+
+\subsection{Relation to earlier work}\label{sec:prior}
+
+\paragraph{Earlier Evidence Press releases.} The transfer theorem and the exclusion of $[\alpha,2)\cup(2,2.764]$ are in \cite{EP-bunkbed}. The idea of summing flow polynomials over a family generated by repeated socket choices, and reducing the sum to a recurrence on integer partitions, is from \cite{EP-above6}, which used cubic graphs to show negative flow values above six and credits a seed construction by JoshuaHobbes \cite{Hobbes2026}. Cubic graphs are not Eulerian, so they cannot be fed into the transfer theorem; the present family inserts one degree-four vertex per round instead. What is new relative to these releases: the Eulerian family and its certificates on $[2.75,3.8]\setminus\{3\}$ and at the five points, the exact counts, the two size theorems and the structural reduction. None of these results appears in either release.
+
+\paragraph{The spectral mechanism.} A dominant eigenvalue whose coefficient vanishes at an isolated point, producing roots that accumulate there, is the Beraha--Kahane--Weiss picture \cite{BKW1975}; see also \cite{Sokal2004}. Jacobsen and Salas used a negative dominant eigenvalue with a simply vanishing coefficient to obtain flow roots approaching $5$ from both sides, depending on parity \cite{JacobsenSalas2013}. Their error analysis already implies a logarithmic number of transfer steps near a simple zero, so the \emph{upper} half of Theorem~\ref{thm:size3} is the expected scale of that mechanism, made explicit and uniform here. Their graphs are cubic. The points we add are the Eulerian class (needed for the bunkbed application), a matching lower bound for the whole bounded-degree Eulerian class, uniform two-sided constants, and an exact combinatorial reason (Theorem~\ref{thm:integer}) for the vanishing coefficient. Chang and Shrock studied flow polynomials of lattice strips, including Eulerian ones \cite{ChangShrock2003}; the inspected cases do not give negative values above $3$.
+
+\paragraph{Real flow roots and planar duality.} Real roots of flow polynomials are surveyed by Jackson \cite{Jackson2003} and Dong \cite{Dong2019}. Welsh conjectured that flow polynomials of bridgeless graphs have no roots in $(4,\infty)$; Haggard, Pearce and Royle found counterexamples among cubic graphs \cite{HPR2010}. Since $F_H(4)\ge3>0$ for Eulerian $H$, our negative values at $4.01$ and $4.05$ give real flow roots of simple $4$-regular graphs in $(4,4.05)$, a counterexample to Welsh's conjecture within the Eulerian class. For a plane graph, $F_H(q)=P_{H^*}(q)/q$ where $P$ is the chromatic polynomial and $H^*$ the dual, and $H$ is Eulerian exactly when $H^*$ is bipartite. Perrett and Thomassen proved that chromatic roots of planar graphs are dense in $(32/27,4)$ except possibly near $\tau+2\approx3.618$ \cite{PerrettThomassen2018}. That result locates roots for planar graphs in general; it does not give a negative value at every prescribed $q$, nor restrict to bipartite duals. Our search did not find a source giving negative Eulerian flow values throughout $(2.764,3.8)$; it was not exhaustive.
+
+\paragraph{Bunkbed literature.} The percolation conjecture was disproved by Gladkov, Pak and Zimin \cite{GPZ2025}, building on Hollom's hypergraph counterexample \cite{Hollom2025}. A recent release gives small explicit percolation counterexamples \cite{Correia2026}; it concerns $q=1$ and does not overlap with the range treated here.
+
+\paragraph{Consequences through \cite{EP-above6}.} That release proves that if some graph has a negative flow value at $q_0>2$, then simple real flow roots of simple bridgeless graphs of any girth are dense near $q_0$, and computing the sign of the random-cluster polynomial $Z_G(q,v)$ is \#P-hard at every such non-integer rational $q$ and rational $v\le-q$ \cite[Theorem ``Local density'' and Corollary ``Complexity'']{EP-above6}. Applied to Theorem~\ref{thm:range}, this gives density of real flow roots throughout $[2.75,3.8]$ and \#P-hardness of these signs at non-integer rationals there, conditionally on that release. The graphs produced by that argument need not be Eulerian.
+
+\subsection{Roadmap and notation}
+
+Section~\ref{sec:family} builds the graph family and its recurrence. Section~\ref{sec:integer} proves the exact counts. Section~\ref{sec:near} states the spectral lemma near $2$ and $3$. Section~\ref{sec:reduce} shows that a negative witness can be taken simple, $4$-regular and $4$-edge-connected. Section~\ref{sec:size} proves the size theorems. Section~\ref{sec:certs} gives the certificates away from the integers. Section~\ref{sec:extract} explains how a witness could be extracted. Section~\ref{sec:verify} records the checks, Section~\ref{sec:practice} gives practical guidance, Section~\ref{sec:limits} lists limitations and open problems, and Section~\ref{sec:plain} is a plain-English summary. Appendix~\ref{app:contour} contains the contour estimates; Appendix~\ref{app:provenance} records provenance.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lp{0.6\textwidth}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$F_H(q)$ & flow polynomial \eqref{eq:flow}\\
+$\wmin(q)$ & least order of a negative Eulerian witness, maximum degree four \eqref{eq:nu}\\
+$N$ & number of free sockets (a multiple of four); $N=12$ near the integers\\
+$T$ & number of insertion rounds\\
+$n,m$ & numbers of vertices and edges; $n=T+N/4$, $m=2T+N/2$ in the family\\
+$\mathcal H_{N,T}$, $A_{N,T}(q)$ & labelled histories and the sum of their flow polynomials\\
+$(h;P)$ & state: $h$ sockets at the hub's vertex, multiset $P$ of the other socket counts\\
+$M_N(q)=M_{N,0}+qM_{N,1}$ & one-round transfer matrix; $M_{N,1}$ diagonal with entries $h-1$\\
+$b_N(q)$ & closure vector (sum over final pairings)\\
+$k$ & an integer ($2$ or $3$) near which we work; $\delta=|q-k|$\\
+$\lambda(q)$, $h(q)$ & dominant eigenvalue; its reduced coefficient (Lemma~\ref{lem:spectral})\\
+$c_k$ & eigenvalue of the closure vector at $q=k$: $c_2=11$, $c_3=17$ for $N=12$\\
+$\rho$, $C$ & remainder radius and constant in Lemma~\ref{lem:spectral}\\
+$\Uset$ & universally valid cluster weights at edge probability $p$\\
+\bottomrule
+\end{tabular}
+\caption{Notation. Each symbol has one meaning throughout.}\label{tab:notation}
+\end{table}
+
+\section{A sum over four-regular graphs}\label{sec:family}
+
+\paragraph{Goal of this section.} We define the graph family and show that the sum of its flow polynomials obeys a small linear recurrence, so that it can be computed exactly.
+
+\subsection{The construction}
+
+Start with $N/4$ labelled vertices, each with four labelled free \emph{sockets}; one socket is the \emph{hub}. In each round, choose one of the other $N-1$ free sockets, add a new vertex with four labelled sockets, join its first socket to the hub and its second to the chosen socket, and make its third socket the new hub; its fourth socket stays free (Figure~\ref{fig:round}). After $T$ rounds pair up the $N$ remaining sockets in any of the $(N-1)!!$ ways. There are
+\begin{equation}\label{eq:count}
+|\mathcal H_{N,T}|=(N-1)^T(N-1)!!
+\end{equation}
+labelled histories. Every resulting multigraph is $4$-regular with $n=T+N/4$ vertices and $m=2T+N/2$ edges; it may have loops, parallel edges or several components, and different histories may give isomorphic graphs (the sum counts multiplicities).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1,
+  v/.style={circle,draw,thick,minimum size=7mm,inner sep=0pt},
+  s/.style={circle,fill=black,inner sep=1.3pt},
+  hub/.style={circle,draw=red!70!black,fill=red!20,thick,inner sep=2pt},
+  ch/.style={circle,draw=blue!70!black,fill=blue!20,thick,inner sep=2pt}]
+\node at (1.1,-1.3) {\small before the round};
+\node[v] (X) at (0,0) {$X$};
+\node[v] (Y) at (2.2,0) {$Y$};
+\node[hub] (hx) at (0,1) {};
+\node[s] at (-0.8,0.6) {}; \node[s] at (-0.8,-0.6) {};
+\node[ch] (cy) at (2.2,1) {};
+\node[s] at (3,0.6) {};
+\draw (X)--(hx); \draw (X)--(-0.8,0.6); \draw (X)--(-0.8,-0.6);
+\draw (Y)--(cy); \draw (Y)--(3,0.6);
+\node[font=\scriptsize,red!70!black] at (-0.45,1.25) {hub};
+\node[font=\scriptsize,blue!70!black] at (2.8,1.25) {chosen};
+\draw[-{Latex},thick] (3.7,0.4)--(4.7,0.4);
+\begin{scope}[xshift=6cm]
+\node at (1.1,-1.3) {\small after the round};
+\node[v] (X2) at (0,0) {$X$};
+\node[v] (Y2) at (2.2,0) {$Y$};
+\node[v,fill=gray!15] (R) at (1.1,1.6) {$r$};
+\node[s] at (-0.8,0.6) {}; \node[s] at (-0.8,-0.6) {};
+\node[s] at (3,0.6) {};
+\draw (X2)--(-0.8,0.6); \draw (X2)--(-0.8,-0.6); \draw (Y2)--(3,0.6);
+\draw[thick] (X2)--(R) node[midway,left,font=\scriptsize]{edge 1};
+\draw[thick] (Y2)--(R) node[midway,right,font=\scriptsize]{edge 2};
+\node[hub] (nh) at (0.6,2.5) {}; \draw (R)--(nh);
+\node[s] (of) at (1.6,2.5) {}; \draw (R)--(of);
+\node[font=\scriptsize,red!70!black] at (0.1,2.8) {new hub};
+\end{scope}
+\end{tikzpicture}
+\caption{One round of the construction. A new vertex $r$ is joined to the current hub (red) and to one other free socket (blue), here on another vertex $Y$; $r$'s two remaining sockets become the new hub and an ordinary free socket. The number of free sockets stays $N$. If the chosen socket lies on the hub's own vertex $X$, the two new edges are parallel.}\label{fig:round}
+\end{figure}
+
+The family exists only to make a computation possible: it replaces a sum over exponentially many labelled histories by a matrix of modest size acting on ``socket profiles''. It does not imply that a typical member has a negative flow value.
+
+\subsection{The recurrence}
+
+For an added edge $e=uv$ with $u\ne v$, splitting \eqref{eq:flow} by whether $e\in B$ gives deletion--contraction, and a loop contributes a factor $q-1$:
+\begin{equation}\label{eq:dc}
+F_{G+e}=F_{G/e}-F_G\quad(u\ne v),\qquad F_{G+e}=(q-1)F_G\quad(\text{loop}).
+\end{equation}
+Expanding every inserted edge leaves signed combinations of edgeless graphs carrying free sockets. Only the socket counts matter. A vertex with no sockets contributes a factor one and is dropped. A vertex with exactly one socket will have degree one in every completion, hence a bridge, so its contribution is zero. Write $(h;P)$ for the state in which the hub's vertex has $h$ sockets (hub included) and the other vertices have socket counts forming the multiset $P$; states with a part equal to one, or with $h=1$, are zero.
+
+If the chosen socket is on the hub's own vertex ($h-1$ choices), the two edges are parallel and \eqref{eq:dc} gives
+\begin{equation}\label{eq:round}
+(q-2)\,(h;P)+(2;P,h-2).
+\end{equation}
+If it is on another vertex with $\ell$ sockets ($\ell$ choices for each such part; $R$ denotes the other parts),
+\begin{equation}\label{eq:round2}
+(h+\ell;R)-(h+1;R,\ell-1)-(\ell+1;R,h-1)+(2;R,h-1,\ell-1).
+\end{equation}
+These define $M_N(q)=M_{N,0}+qM_{N,1}$, where $M_{N,1}$ is diagonal with entry $h-1$. For the final pairing, let $b(P;q)$ be the sum over pairings of the sockets of an unmarked multiset $P$; $b(\emptyset)=1$ and $b=0$ if a part equals one. Pairing a distinguished socket of a part $a$ either within its own vertex or with one of the $\ell$ sockets of another part gives
+\begin{equation}\label{eq:closure}
+b(a,P;q)=(a-1)(q-1)\,b(a-2,P;q)+\sum_{\ell\in P}\ell\,\bigl[b(a+\ell-2,R;q)-b(a-1,\ell-1,R;q)\bigr].
+\end{equation}
+With $b_N(h;P)=b(h,P;q)$ and $e_N$ selecting the start state $(4;4,\dots,4)$,
+\begin{equation}\label{eq:AT}
+A_{N,T}(q)=e_N\,M_N(q)^T\,b_N(q).
+\end{equation}
+The numbers of reachable states are $2$, $11$, $42$, $135$, $385$, $1002$ and $2436$ for $N=4,8,\dots,28$, and $5604$, $12310$, $26015$ and $53174$ for $N=32$, $36$, $40$ and $44$. $A_{N,T}$ has degree $T+N/2$ and leading coefficient $3^{T+N/4}$.
+
+\paragraph{A negative sum gives a witness.} If $q>1$ and $A_{N,T}(q)<0$, some member $G$ has $F_G(q)<0$. Removing a loop divides $F$ by $q-1>0$ and lowers a degree by two; $F$ is multiplicative over components and an isolated vertex has $F=1$. So some component of $G$ minus its loops is a connected loopless Eulerian multigraph with $F<0$, maximum degree at most four and at most $T+N/4$ vertices.
+
+\paragraph{Checks.} We built all $131{,}088$ labelled histories for $(N,T)$ with $N=4$, $T\le4$; $N=8$, $T\le2$; $N=12$, $T\le1$, computed each flow polynomial directly from \eqref{eq:flow}, and found that their sums equal \eqref{eq:AT} as polynomials. This tests the implementation; the proof is \eqref{eq:dc}--\eqref{eq:closure}.
+
+\section{Exact counts at two and three}\label{sec:integer}
+
+\paragraph{Goal of this section.} We prove Theorem~\ref{thm:integer}, which is the reason for the behaviour near the integers, and record that the analogous identity fails at four.
+
+\begin{proof}[Proof of Theorem~\ref{thm:integer}]
+At $q=2$ every member graph is $4$-regular, so it has exactly one nowhere-zero $\mathbb Z/2$-flow (every edge carries $1$); hence $A_{N,T}(2)=|\mathcal H_{N,T}|$, which is \eqref{eq:count}.
+
+At $q=3$ represent the nonzero residues by $\pm1$ and record on each half-edge (socket) the value leaving its vertex, so the two halves of an edge carry opposite signs. At a degree-four vertex the sum of four signs lies in $\{-4,-2,0,2,4\}$ and must vanish modulo $3$, so it is $0$: two positive and two negative half-edges. (For $4$-regular graphs nowhere-zero $\mathbb Z/3$-flows thus correspond to Eulerian orientations; see \cite{JVW1990}.) Count sign patterns on sockets. Each initial vertex has $\binom42=6$ patterns; the $N$ free sockets then carry $N/2$ signs of each kind, matched in $(N/2)!$ ways in the final pairing. In a round, fix the hub's sign. The new vertex's first socket must carry the opposite sign. Its second socket carries the opposite of the chosen socket's sign. If the chosen socket has the same sign as the hub ($N/2-1$ choices), the new vertex already has two sockets of the same sign, so its two remaining sockets must both carry the other sign: one assignment. If the chosen socket has the opposite sign ($N/2$ choices), the new vertex already has one socket of each sign and its two remaining sockets take one of each in $2$ ways. In both cases the free sockets still carry $N/2$ signs of each kind. Each round therefore multiplies the count by $(N/2-1)+2\cdot N/2=3N/2-1$. Induction gives \eqref{eq:integer}.
+\end{proof}
+
+The same counting applies to every state, not only the start. Read a state $s=(h;P)$ as an edgeless graph whose vertices carry the given numbers of free sockets. By construction, the $s$-entry of $M_N(q)b_N(q)$ is the sum of flow polynomials over all one-round extensions of $s$ followed by all pairings, and the $s$-entry of $b_N(q)$ is the same sum with no round. At $q=2$ a completion has a nowhere-zero $\mathbb Z/2$-flow (and then exactly one) if and only if every vertex has even degree. The new vertex has degree four and every vertex of $s$ keeps its socket count as its degree, so both entries vanish if some part of $s$ is odd, and otherwise they equal $(N-1)\cdot(N-1)!!$ and $(N-1)!!$. At $q=3$ a nowhere-zero $\mathbb Z/3$-flow of a completion is a sign assignment to the sockets of $s$ in which the signs at each vertex sum to $0$ modulo $3$, together with a pairing that matches opposite signs; the new vertex, of degree four, again takes two signs of each kind. Only globally balanced assignments, with $N/2$ signs of each kind, can be matched. An unbalanced assignment contributes nothing before or after a round, because a round removes the signs of the hub and of the chosen socket and adds two free signs with the same sum, so the imbalance is preserved. For a balanced assignment the round count in the proof applies unchanged and gives the factor $3N/2-1$. Hence
+\begin{equation}\label{eq:eigvec}
+M_N(2)\,b_N(2)=(N-1)\,b_N(2),\qquad M_N(3)\,b_N(3)=\bigl(\tfrac{3N}2-1\bigr)\,b_N(3).
+\end{equation}
+Identity \eqref{eq:eigvec} was also checked exactly on every reachable state for $N\le20$.
+
+\begin{proposition}[No pure exponential at four for small $N$]\label{prop:four}
+For $N=4,8,12,16,20$ and $k\in\{4,5\}$ the sequence $T\mapsto A_{N,T}(k)$ is not of the form $c\,r^T$, because \[A_{N,0}(k)\,A_{N,2}(k)\ne A_{N,1}(k)^2.\] In particular $b_N(k)$ is not an eigenvector of $M_N(k)$.
+\end{proposition}
+
+\begin{proof}
+A sequence $c\,r^T$ satisfies $A_0A_2=A_1^2$. Exact integer computation gives, for example, $(A_0,A_1,A_2)=(27,207,1539)$ at $N=4$, $k=4$, so $A_0A_2-A_1^2=-1296$; the script \texttt{code/integer\_probe.py} finds the nine other values non-zero as well. If $b_N(k)$ were an eigenvector, $A_{N,T}(k)$ would be of the form $c\,r^T$.
+\end{proof}
+
+At $q=4$ nowhere-zero flows take values in a group with three nonzero elements, and a degree-four vertex admits more than one local pattern type, so the simple sign count above has no analogue. This is one reason the method does not yet give a punctured neighbourhood of $4$.
+
+\section{The negative mode near an integer}\label{sec:near}
+
+\paragraph{Goal of this section.} We state, with explicit constants, that near $q=2$ and $q=3$ the sum $A_{12,T}(q)$ equals a negative alternating term of size proportional to $|q-k|$ plus a smaller remainder. The proof is in Appendix~\ref{app:contour}.
+
+Fix $N=12$, so $M=M_{12}$ is a $42\times42$ matrix, $b=b_{12}$ and $A_T=A_{12,T}$. At $q=3$ the eigenvalues of largest modulus are about $-19.3113$, $17$ and $16.196$; at $q=2$ they are about $-22.5615$, $-18.0991$ and $-15.8094$, while the closure vector sits on the eigenvalue $11$.
+
+\begin{lemma}[Near-integer spectral lemma]\label{lem:spectral}
+Let $(k,\rho,C)$ be $(3,171/10,759343900)$ or $(2,20,2477144)$. For every real $q$ with $|q-k|\le10^{-12}$ there are real numbers $\lambda(q)$ and $h(q)$ such that, for all integers $T\ge0$,
+\begin{equation}\label{eq:spectral}
+A_T(q)=(q-k)\,h(q)\,\lambda(q)^T+R_T(q),\qquad |R_T(q)|\le C\rho^T,
+\end{equation}
+where for $k=3$: $-19.311305\le\lambda\le-19.311304$ and $-4.066518\le h\le-4.009035$; and for $k=2$: $-22.561543\le\lambda\le-22.561542$ and $37.375682\le h\le37.376107$.
+\end{lemma}
+
+The certificate for each $k$ is a pair of rational $42\times42$ matrices $P$ and $D$ (entries are integers over $10^{14}$), proposed by a floating-point eigensolver but used only through exact rational arithmetic. $D$ is block diagonal: its first row and column vanish except for $D_{11}=a\approx\lambda$, and its other blocks are $1\times1$ or $2\times2$ (the latter for complex eigenvalue pairs). The verifier inverts $P$ exactly, forms $B(q)=P^{-1}M(q)P$, and checks the inequalities listed in Appendix~\ref{app:contour}. Four deliberately corrupted inputs are rejected by named checks.
+
+\paragraph{Why the coefficient is proportional to $q-k$.} By \eqref{eq:eigvec}, $b(k)$ is an eigenvector of $M(k)$ with eigenvalue $c_k$ ($c_3=17$, $c_2=11$), which is far from $\lambda$. The spectral projection onto $\lambda$ therefore annihilates $b(k)$ exactly, and what remains is $O(q-k)$. Appendix~\ref{app:contour} turns this into the analytic factorisation $(q-k)h(q)$ before any estimate is made.
+
+\paragraph{Signs.} For $k=3$, $h<0$ and $\lambda<0$, so the main term is negative for even $T$ when $q>3$ and for odd $T$ when $q<3$. For $k=2$, $h>0$, so it is negative for odd $T$ when $q>2$ and for even $T$ when $q<2$. The main term dominates when
+\begin{equation}\label{eq:dominate}
+4|q-3|\,(19.3)^T>759343900\,(17.1)^T\quad(k=3),\qquad 37|q-2|\,(22.5)^T>2477144\,(20)^T\quad(k=2).
+\end{equation}
+
+\section{A negative witness can be taken simple and well connected}\label{sec:reduce}
+
+\paragraph{Goal of this section.} A minimal negative witness above $q=2$ has a very regular structure; this lets every size bound be stated for simple $4$-regular $4$-edge-connected graphs at no cost.
+
+\begin{lemma}[Structural reduction]\label{lem:reduce}
+Fix $q>2$. If some Eulerian multigraph of maximum degree at most four has a negative flow value at $q$, then some connected simple $4$-regular $4$-edge-connected graph with no more vertices does too.
+\end{lemma}
+
+\begin{proof}
+Among all such negative multigraphs choose $H$ minimising $(|V(H)|,|E(H)|)$ lexicographically. $F$ is multiplicative over components and an isolated vertex has $F=1$, so $H$ is connected with at least one edge. A loop multiplies $F$ by $q-1>0$, so deleting it would contradict edge-minimality; $H$ is loopless. If a vertex has degree two, deleting one of its edges creates a bridge, so by \eqref{eq:dc} contracting that edge preserves $F$; this lowers the vertex count and keeps all degrees even and at most four (the other edge may become a loop), a contradiction. So $H$ is $4$-regular.
+
+If edges $e,f$ join $u$ and $v$, put $J=H-\{e,f\}$. Two applications of \eqref{eq:dc} give
+\begin{equation}\label{eq:parallel}
+F_H(q)=F_J(q)+(q-2)\,F_{J/uv}(q).
+\end{equation}
+Both $J$ and $J/uv$ are Eulerian of maximum degree at most four. As $q-2>0$, one of them is negative; $J$ has fewer edges and $J/uv$ fewer vertices, a contradiction. So $H$ is simple.
+
+Every edge cut of an even graph has even size. Suppose $\{e_1,e_2\}$ is a $2$-edge cut with shores $S_1,S_2$. Let $H_i$ be $H[S_i]$ plus one edge joining the two endpoints of the cut in $S_i$ (a loop if they coincide). Both are Eulerian of maximum degree at most four with fewer vertices, and
+\begin{equation}\label{eq:twocut}
+(q-1)\,F_H(q)=F_{H_1}(q)\,F_{H_2}(q).
+\end{equation}
+(Over a finite field of prime order $q$, the number of flows of $H_i$ with a prescribed nonzero value on the cap edge does not depend on the value, by scaling; gluing along matching cap values and summing over the $q-1$ values gives \eqref{eq:twocut} at every prime, hence as a polynomial identity.) Since $q-1>0$, one $H_i$ is negative, a contradiction. A connected even graph with no $2$-edge cut has every nontrivial cut of size at least four.
+\end{proof}
+
+These identities are standard \cite{Tutte1954,Jackson2003}; the point is only that their combination keeps the vertex count. Identity \eqref{eq:parallel} is useless below $q=2$, so the lemma is stated for $q>2$.
+
+\section{Matching bounds on witness size}\label{sec:size}
+
+\paragraph{Goal of this section.} We prove the lower bound (any witness must be large) and combine it with Lemma~\ref{lem:spectral} (our family supplies witnesses of matching order).
+
+\begin{lemma}[Lower bound near an integer]\label{lem:lower}
+Let $H$ be an Eulerian multigraph with at least one edge, $n$ vertices, $m$ edges and cycle rank $d=m-n+\kappa(E)$. If $k\ge2$ is an integer, $0<\delta=|q-k|\le1$ and $F_H(q)<0$, then
+\begin{equation}\label{eq:lowergeneral}
+\delta\, d\, 2^m (k+\delta)^{d-1}>k-1 .
+\end{equation}
+If moreover $H$ is connected with maximum degree at most four, then $\delta\,(n+1)\,[4(k+\delta)]^n>k-1$.
+\end{lemma}
+
+\begin{proof}
+An Eulerian orientation exists; giving every edge the same nonzero element of $\mathbb Z/k$ along it is a nowhere-zero flow, and there are $k-1$ such elements, so $F_H(k)\ge k-1$. Every exponent $d_B=|B|-n+\kappa(B)$ in \eqref{eq:flow} lies in $[0,d]$, and for $x$ between $k$ and $q$ we have $1\le k-\delta\le x\le k+\delta$. Hence $|F_H'(x)|\le\sum_B d_Bx^{d_B-1}\le d\,2^m(k+\delta)^{d-1}$. By the mean value theorem $F_H(k)-F_H(q)=|F_H'(\xi)|\,\delta$ for some $\xi$ between them, and the left side exceeds $k-1$. For connected $H$ of maximum degree four, $m\le2n$ and $d\le n+1$.
+\end{proof}
+
+The first form needs no degree bound: every negative Eulerian graph at distance $\delta$ from an integer has $m\ge(1-o(1))\log(1/\delta)/\log(2(k+1))$ edges. For vertex counts the degree bound matters, since dense graphs have cycle rank of order $n^2$; we do not know the order of the unrestricted minimum (Section~\ref{sec:limits}).
+
+\begin{remark}[A sharper lower bound at three]
+For $4$-regular $H$, $F_H(3)$ is the number of Eulerian orientations, which is at least $(3/2)^n$ by Schrijver's bound \cite{Schrijver1983}. Replacing $k-1=2$ by $(3/2)^n$ in the proof gives $\delta(n+1)[\tfrac83(3+\delta)]^n>1$ for $4$-regular witnesses, so (by Lemma~\ref{lem:reduce}) $\wmin(q)\ge(1-o(1))\log(1/\delta)/\log8$ as $q\to3$, compared with $\log 12$ from Lemma~\ref{lem:lower}.
+\end{remark}
+
+\begin{proof}[Proof of Theorems~\ref{thm:size3} and \ref{thm:size2}]
+The lower bounds in \eqref{eq:size3} and \eqref{eq:size2} are Lemma~\ref{lem:lower} with $k=3$ and $k=2$. For the upper bounds, let $L(\delta)$ be the logarithmic quotient in \eqref{eq:size3} or \eqref{eq:size2}. By \eqref{eq:dominate} and Lemma~\ref{lem:spectral}, every $T>L(\delta)$ of the parity given after Lemma~\ref{lem:spectral} has $A_{12,T}(q)<0$, and such a $T\le\lfloor L(\delta)\rfloor+2$ exists. Section~\ref{sec:family} then gives a connected loopless Eulerian witness with at most $T+3$ vertices and maximum degree at most four; for $q>2$, Lemma~\ref{lem:reduce} makes it simple, $4$-regular and $4$-edge-connected with no more vertices, which also shows that the minimum over that smaller class equals $\wmin(q)$. Both bounds are $\Theta(\log(1/\delta))$.
+\end{proof}
+
+\paragraph{Numbers.} At $q=3+10^{-12}$ the certified choice is $T=386$, giving at most $389$ vertices; at $q=3-10^{-12}$ it is $T=387$ and $390$ vertices. At $q=2\pm10^{-12}$ it is $T=329$ and $330$, giving at most $332$ and $333$ vertices. The lower bounds at these points are $11$ and $13$ vertices. These are guaranteed bounds, not smallest orders.
+
+\paragraph{How far from sharp?} The leading constants are $1/\log 12\approx0.40$ (or $1/\log8\approx0.48$ for $4$-regular graphs) below and $1/\log(193/171)\approx8.26$ above near $3$; near $2$ they are $1/\log8\approx0.48$ and $1/\log(9/8)\approx8.49$. For the family itself the true rate is visible in exact arithmetic (Figure~\ref{fig:threshold}): the first negative $T$ grows by exactly $18$ for each factor of ten closer to $3$, matching $\log 10/\log(19.3113/17)\approx18.1$, and by $3$ to $4$ per decade near $2$, matching $\log 10/\log(22.5615/11)\approx3.2$. The certified constant near $2$ is poor because the remainder radius $\rho=20$ must exceed the subdominant eigenvalues near $-18.1$, whereas the closure vector itself lives on the much smaller eigenvalue $11$. A three-part spectral decomposition would recover the rate $1/\log(|\lambda|/c_k)$ for the family; we have not certified it.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.62\textwidth,height=6.2cm,
+  xlabel={$j$, where $|q-k|=10^{-j}$},ylabel={first $T$ with $A_{12,T}(q)<0$},
+  xmin=0.5,xmax=12.5,ymin=0,ymax=330,xtick={1,...,12},
+  legend style={at={(1.03,0.5)},anchor=west,font=\small},grid=major,grid style={gray!20}]
+\addplot[only marks,mark=*,blue] table[x=j,y=k3plus,col sep=comma]{data/threshold_table.csv};
+\addplot[only marks,mark=o,blue] table[x=j,y=k3minus,col sep=comma]{data/threshold_table.csv};
+\addplot[only marks,mark=square*,red!70!black] table[x=j,y=k2plus,col sep=comma]{data/threshold_table.csv};
+\addplot[only marks,mark=square,red!70!black] table[x=j,y=k2minus,col sep=comma]{data/threshold_table.csv};
+\addplot[blue,dashed,domain=3:12] {(x*ln(10)+ln(155520/4.04))/ln(19.3113/17)};
+\addplot[red!70!black,dashed,domain=2:12] {(x*ln(10)+ln(10395/37.38))/ln(22.5615/11)};
+\legend{$q=3+10^{-j}$,$q=3-10^{-j}$,$q=2+10^{-j}$,$q=2-10^{-j}$,heuristic near 3,heuristic near 2}
+\end{axis}
+\end{tikzpicture}
+\caption{When does the averaged sum first turn negative? Exact rational computation of the first $T$ with $A_{12,T}(q)<0$ at $q=k\pm10^{-j}$. Near $3$ each factor of ten costs $18$ more rounds (one vertex per round); near $2$ it costs $3$ or $4$. Dashed lines: the heuristic $T\approx\log\bigl(A_{12,0}(k)/(|h|\,|q-k|)\bigr)/\log(|\lambda|/c_k)$ from Section~\ref{sec:heuristic}, with $\lambda,h$ from Lemma~\ref{lem:spectral}; they are a guide, not part of any proof. The points at $j=1,2$ near $3$ lie outside the region where one mode dominates.}\label{fig:threshold}
+\end{figure}
+
+\section{Certificates away from the integers}\label{sec:certs}
+
+\paragraph{Goal of this section.} We certify negativity on whole closed intervals and at five rational points, completing Theorem~\ref{thm:range}.
+
+For a polynomial $P$ of degree $d$ and rationals $a<b$ put
+\begin{equation}\label{eq:mobius}
+Q_{a,b}(x)=(1+x)^dP\Bigl(\frac{a+bx}{1+x}\Bigr)=\sum_{j=0}^dP_j\,(a+bx)^j(1+x)^{d-j}.
+\end{equation}
+As $x$ runs over $[0,\infty]$, $(a+bx)/(1+x)$ runs over $[a,b]$; $Q(0)=P(a)$ and the leading coefficient of $Q$ is $P(b)$. So if every coefficient of $Q_{a,b}$ is strictly negative, then $P<0$ on the closed interval $[a,b]$. Table~\ref{tab:intervals} lists the six certificates. The last column is a valid bound at every point of the interval; a common graph for the whole interval is not asserted.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Closed interval & $N$ & $T$ & states & coefficients of $Q$, all $<0$ & witness order $\le$\\
+\midrule
+$[2.75,\ 3-10^{-13}]$ & 12 & 401 & 42 & 408 & 404\\
+$[3+10^{-13},\ 3.15]$ & 12 & 400 & 42 & 407 & 403\\
+$[3.1,\ 3.4]$ & 16 & 401 & 135 & 410 & 405\\
+$[3.35,\ 3.55]$ & 20 & 400 & 385 & 411 & 405\\
+$[3.5,\ 3.7]$ & 24 & 601 & 1002 & 614 & 607\\
+$[3.65,\ 3.8]$ & 28 & 800 & 2436 & 815 & 807\\
+\bottomrule
+\end{tabular}
+\caption{Interval certificates. Each polynomial $A_{N,T}$ is rebuilt from the recurrence, compared with the shipped coefficients, checked against \eqref{eq:integer}, and transformed by \eqref{eq:mobius} in exact rational arithmetic. Intervals overlap, and Lemma~\ref{lem:spectral} covers $0<|q-3|\le10^{-12}$, which contains the gaps of width $10^{-13}$ next to $3$.}\label{tab:intervals}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrr}
+\toprule
+$q$ & $N$ & first $T$ with $A_{N,T}(q)<0$ & witness order $\le$\\
+\midrule
+$39/10$ & 32 & 1057 & 1065\\
+$79/20$ & 36 & 972 & 981\\
+$399/100$ & 40 & 939 & 949\\
+$401/100$ & 40 & 1290 & 1300\\
+$81/20$ & 44 & 1227 & 1238\\
+\bottomrule
+\end{tabular}
+\caption{Point certificates, by exact integer iteration of $b^{\,T+N/2}A_{N,T}(a/b)$ for $q=a/b$. ``First'' refers only to this recurrence, checked at every earlier $T$; it is not a minimality statement. Each point value gives an open neighbourhood by continuity, but no interval between $3.8$ and $4$ is certified.}\label{tab:points}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:range}]
+Tables~\ref{tab:intervals} and \ref{tab:points} and Lemma~\ref{lem:spectral} (for $k=3$, with Section~\ref{sec:size}) give $A_{N,T}(q)<0$ for suitable $N,T$ at every listed $q$. Section~\ref{sec:family} gives a negative connected loopless Eulerian graph of maximum degree four, and Lemma~\ref{lem:reduce} makes it simple, $4$-regular and $4$-edge-connected. The bunkbed statement is \cite[Theorem~1.1]{EP-bunkbed} applied to that graph.
+\end{proof}
+
+The polynomials for $N=24,28$ were first computed by a C++ program using signed-digit Kronecker substitution: the polynomial is evaluated exactly at a large power of two and its coefficients are recovered from balanced base-$2^s$ digits, which is valid when $2^{s-1}$ exceeds twice the largest absolute coefficient. Our second implementation does not use this device: it iterates exact integer polynomials directly, and reproduces every coefficient.
+
+\section{From a negative sum to an explicit graph}\label{sec:extract}
+
+\paragraph{Goal of this section.} Explain why the existence proofs are effective, and what it would take to write a witness down.
+
+Given rational $q$ and $A_{N,T}(q)<0$, partition the histories by their first socket choice; the conditional sums add up to the negative total, so one of them is negative. Fix that choice and repeat through all rounds and then through the final pairing partners; at the end the single remaining graph is negative. Each conditional sum can be evaluated with \emph{labelled} socket partitions (which socket sits on which vertex), updated by \eqref{eq:dc}, with the unlabelled recurrence evaluating the unfixed suffix. For fixed $N$ the state space does not depend on $T$, so this is a procedure polynomial in $T$ and in the bit length of $q$, with a very large constant: for $N=12$ there are $580{,}317$ labelled partitions without singleton blocks against $42$ unlabelled states. We have not run it. Alternatively, by Theorem~\ref{thm:size3}, enumerating simple $4$-regular graphs up to the guaranteed order must find a witness, but far too slowly to be practical.
+
+\section{What was checked, and how}\label{sec:verify}
+
+\paragraph{Goal of this section.} Say exactly which computations support each claim and how independent they are.
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Two implementations.} An earlier implementation (Python for the recurrence, C++ with GMP for large polynomials and points) produced the shipped coefficient files and point records. A second implementation was written for this paper from the mathematical rules alone: new state generator and closure recursion (it eliminates a different part first), exact polynomial iteration with FLINT, a different form of the interval transform, a new C++ point evaluator, and a new spectral certificate with its own basis. It reproduces every interval polynomial coefficient for coefficient ($N=12$ to $28$), all six sign certificates, all five point values digit for digit, and the transfer data for $N=16,32,36,40,44$ as identical sets of rows. Both implementations follow the same mathematical recurrence; the direct enumeration of $131{,}088$ histories tests that recurrence by a different route.
+\item \textbf{Near-integer certificates.} Lemma~\ref{lem:spectral} at $k=3$ was certified twice, with two independently proposed bases and two verifiers; the remainder constants were $766380631$ and $759343900$, and the amplitude enclosures overlap. Exact rational evaluation of $A_{12,T}(3\pm10^{-12})$ shows the sum first negative at $T=300$ and $301$ respectively, with the predicted parities, consistent with the certified $386$ and $387$.
+\item \textbf{Safety of the scripts.} Every script that carries a proof obligation refuses to run under \texttt{python -O}. Floating-point output in result files is rounded outward to six decimals.
+\item \textbf{Review.} An internal multi-perspective review and adversarial reading found no mathematical error; their objections concerned positioning, attribution and readability and have been addressed. This is not external peer review.
+\end{itemize}
+
+\section{Practical guidance}\label{sec:practice}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{For computer searches.} Near an integer, small negative Eulerian witnesses do not exist: by Lemma~\ref{lem:lower}, a witness of maximum degree four at distance $10^{-j}$ from $3$ needs more than about $j/\log_{10}12\approx0.93j$ vertices, and the family above needs about $18$ more rounds per decade. Exhaustive searches over small graphs are therefore expected to miss obstructions close to an integer; this is a size effect, not evidence that the inequality holds there.
+\item \textbf{For simulations.} The bunkbed violations produced through the transfer theorem come from much larger graphs than the flow witnesses bounded here, and the size of the violation is not estimated. Monte Carlo studies should not expect to see them.
+\item \textbf{For the bunkbed problem.} On $[\alpha,3.8]$ the only possible universally valid values are $2$ and $3$ \eqref{eq:window}. Flow-polynomial methods cannot decide $q=3$: integer flow counts are never negative.
+\item \textbf{For reuse.} Every certificate can be rerun with one command (README). Searches near other non-integers can reuse \texttt{code/socket\_rules.py} with larger $N$.
+\end{itemize}
+
+\section{Limitations and open problems}\label{sec:limits}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Dependence on an unrefereed release.} All bunkbed conclusions rest on \cite[Theorem~1.1]{EP-bunkbed}. Its proof was read during this work and found sound, but it has not been refereed. In the proof of its post-amplification lemma, the remark that the two connection events agree when an endpoint is wired applies as stated to the target; when only the source is wired, the layer-interchange involution defined in the same paragraph (with the source as first open vertical) pairs the configurations instead, so the conclusion stands.
+\item \textbf{The integer three.} Is $3\in\Uset$? This paper gives no evidence either way.
+\item \textbf{Beyond $3.8$.} Only five points are certified between $3.8$ and $4.05$. A punctured neighbourhood of $4$ would need a new mechanism, since at $4$ the family sum is not a single exponential for $N\le20$ (Proposition~\ref{prop:four}), and much larger $N$ is needed for the negative mode to dominate.
+\item \textbf{Constants.} The leading constants differ by a factor of about $20$. Is the true minimum $\wmin(q)\sim c\log(1/|q-3|)$ for some $c$, and what is $c$?
+\item \textbf{Unbounded degree.} What is the order of the least number of vertices of a negative Eulerian graph near $3$ without the degree bound? Lemma~\ref{lem:lower} gives only order $\sqrt{\log(1/\delta)}$ for simple graphs.
+\item \textbf{Explicit witnesses.} No witness graph is written down. Running the extraction of Section~\ref{sec:extract} at moderate distance from $3$ would give one.
+\item \textbf{Size of the bunkbed graph.} No bound on the size of the final bunkbed counterexample is given.
+\item \textbf{Literature.} The search for prior results was targeted (bunkbed, flow and chromatic roots, transfer matrices, planar duality), not exhaustive.
+\end{enumerate}
+
+\section{Plain-English summary}\label{sec:plain}
+
+Imagine a network drawn twice, one copy above the other, with a link joining each point to its copy. Links fail at random. The ``bunkbed'' question asks whether a point is always at least as likely to stay connected to another point on its own floor as to that point's copy upstairs. For one important family of random models, indexed by a number $q$, the answer is known to be yes at $q=2$ and no for many values near it. A previous result turned the question into a hunt for special networks in which every junction has an even number of links and a certain counting polynomial goes negative. We prove that such networks exist for every $q$ from $2.75$ to $3.8$ except $3$, so the bunkbed property fails at all those values (relying on that previous result). At exactly $3$ the polynomial counts something and cannot go negative, so networks that work close to $3$ have to be carefully balanced. We show how big that balancing has to be: moving ten times closer to $3$ costs at least nearly one more junction and at most about nineteen. The same is true near $2$. The reason is a clean counting fact: at $2$ and $3$ the sum over our whole family of networks is a single, simple power, which hides a competing negative effect exactly at the integer and lets it appear just beside it. We do not settle what happens at $q=3$ itself.
+
+\appendix
+
+\section{Contour estimates for Lemma~\ref{lem:spectral}}\label{app:contour}
+
+\paragraph{Reading guide.} Step 1 isolates one eigenvalue by Gershgorin discs. Step 2 shows its coefficient is exactly $(q-k)$ times an analytic function. Step 3 bounds that function by comparing resolvents. Step 4 bounds everything else by a contour integral on a large circle. Every inequality below is checked in exact rational arithmetic by \texttt{code/near\_integer\_cert.py}.
+
+\paragraph{Set-up.} Let $\delta=q-k$ (complex, $|\delta|\le r=10^{-12}$ in the estimates), $B_0=P^{-1}M(k)P$, $K=P^{-1}M_1P$ and $B(q)=B_0+\delta K=P^{-1}M(q)P$. Write $\|\cdot\|$ for the maximum row sum norm, $\eta=\|B_0-D\|+r\|K\|$, so $\|B(q)-D\|\le\eta$; the verifier checks $\eta<10^{-2}$. Let $y=e_{12}P$ and $Y=\|y\|_1$. Expand $P^{-1}b(k+\delta)=\sum_{j\ge0}v_j\delta^j$ (finitely many terms) and put $u=P^{-1}M_1b(k)$.
+
+\paragraph{Step 1: isolation.} $D$ is block diagonal with $D_{11}=a<0$ and zero elsewhere in row and column one. Let $\mu$ be the largest absolute row sum of $D$ over rows $2,\dots,42$. By Gershgorin's theorem every eigenvalue of $B(q)$ lies in the disc $|z-a|\le\eta$ or in $|z|\le\mu+\eta$. The verifier checks $|a|-\eta>\mu+\eta$, so exactly one eigenvalue $\lambda(q)$ lies in the first disc; it is simple, and real when $q$ is real (a non-real eigenvalue would bring its conjugate into the same disc).
+
+\paragraph{Step 2: the factor $q-k$.} Let $\Pi(q)$ be the spectral projection onto $\lambda(q)$, given by integrating the resolvent $\mathcal R(z)=(zI-B(q))^{-1}$ over $|z-a|=1$. By \eqref{eq:eigvec}, $B_0v_0=c_kv_0$, so $B(q)v_0=c_kv_0+\delta u$ and therefore $\mathcal R(z)v_0=v_0/(z-c_k)+\delta\,\mathcal R(z)u/(z-c_k)$. The verifier checks $|a-c_k|>2$, so $z=c_k$ lies outside the contour and the first term integrates to zero. Hence $y\,\Pi(q)P^{-1}b(q)=\delta\,h(q)$ with
+\[
+h(q)=\frac{1}{2\pi i}\oint_{|z-a|=1}y\,\mathcal R(z)\Bigl(\sum_{j\ge1}v_j\delta^{j-1}+\frac{u}{z-c_k}\Bigr)dz ,
+\]
+which is analytic in $q$. This factorisation is exact and precedes all estimates.
+
+\paragraph{Step 3: bounding $h$.} On $|z-a|=1$ every row of $zI-D$ is strictly diagonally dominant with margin at least one (checked), so $\|(zI-D)^{-1}\|\le1$ by Varah's bound; hence $\|\mathcal R(z)\|\le1/(1-\eta)$ and $\|\mathcal R(z)-(zI-D)^{-1}\|\le\eta/(1-\eta)$. Replacing $\mathcal R$ by $(zI-D)^{-1}$ and dropping $j\ge2$ gives the residue $h_*=y_1\bigl((v_1)_1+u_1/(a-c_k)\bigr)$. With $V=\|v_1\|_\infty+\|u\|_\infty/(|a-c_k|-1)$ and $\beta=\sum_{j\ge2}\|v_j\|_\infty r^{j-1}$, and since the contour has radius one,
+\[
+|h(q)-h_*|\le\frac{Y(\eta V+\beta)}{1-\eta}.
+\]
+The verifier checks that this interval excludes zero and rounds its ends outward.
+
+\paragraph{Step 4: the remainder.} Choose $\rho$ with $\mu+\eta<\rho<|a|-\eta$ (checked). On $|z|=\rho$ every row of $zI-D$ is dominant with margin at least $m_\rho$ (checked $m_\rho>\eta$), so $\|\mathcal R(z)\|\le1/(m_\rho-\eta)$. The circle encloses every eigenvalue except $\lambda(q)$, so
+\[
+B(q)^T-\lambda(q)^T\Pi(q)=\frac{1}{2\pi i}\oint_{|z|=\rho}z^T\mathcal R(z)\,dz,
+\]
+and $|R_T(q)|=|y(B^T-\lambda^T\Pi)P^{-1}b(q)|\le C\rho^T$ with $C=Y\rho\sum_j\|v_j\|_\infty r^j/(m_\rho-\eta)$, rounded up to an integer.
+
+\section{Provenance}\label{app:provenance}
+
+The parameter intervals, the five points and the general construction were first set out in an unpublished note supplied to Evidence Press, whose author we do not name; its programs were not available. Its parameters are kept so that the record is continuous. The note's ``mark one socket as the new hub'' is fixed here as ``the third socket of the new vertex'', so there is no extra factor of two in \eqref{eq:count}. Its near-three argument used a numerical eigenvector derivative; here the exact identity \eqref{eq:eigvec} replaces it. The results near $2$, the exact counts, the structural reduction, the lower bound, the second implementation and all checks described in Section~\ref{sec:verify} were added during the present work.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{ALR2025} A.~Ayyer, S.~Linusson and M.~Ravichandran. The bunkbed problem and the random cluster model. arXiv:2509.18788v1, 2025. \url{https://doi.org/10.48550/arXiv.2509.18788}
+
+\bibitem{BKW1975} S.~Beraha, J.~Kahane and N.~J.~Weiss. Limits of zeroes of recursively defined polynomials. \emph{Proc.\ Natl.\ Acad.\ Sci.\ USA} 72(11) (1975) 4209. \url{https://doi.org/10.1073/pnas.72.11.4209}
+
+\bibitem{ChangShrock2003} S.-C.~Chang and R.~Shrock. Flow polynomials and their asymptotic limits for lattice strip graphs. \emph{J.\ Stat.\ Phys.} 112 (2003) 815--879. \url{https://doi.org/10.1023/A:1023836311251}
+
+\bibitem{Correia2026} T.~Correia. Exact uniform counterexamples to the bunkbed conjecture on 54 vertices, 57 planar vertices, and 397 vertices with random posts. Version 1.0, 2026. \url{https://doi.org/10.5281/zenodo.25114707}
+
+\bibitem{Dong2019} F.~Dong. A survey on the study of real zeros of flow polynomials. \emph{J.\ Graph Theory} 92(4) (2019) 361--376. \url{https://doi.org/10.1002/jgt.22458}
+
+\bibitem{EP-bunkbed} Anonymous. Flow-polynomial obstructions to the random-cluster bunkbed inequality. Version 0.3.1-candidate, Evidence Press, 30 September 2026. Unrefereed. \url{https://doi.org/10.5281/zenodo.23063182}
+
+\bibitem{EP-above6} Anonymous. Negative flow polynomials above six: a certified disproof of the Jacobsen--Salas conjecture, with density and complexity consequences. Version 0.1.0-candidate, Evidence Press, 11 December 2026. Unrefereed. \url{https://doi.org/10.5281/zenodo.25091140}
+
+\bibitem{GPZ2025} N.~Gladkov, I.~Pak and A.~Zimin. The bunkbed conjecture is false. \emph{Proc.\ Natl.\ Acad.\ Sci.\ USA} 122(24) (2025) e2420725122. \url{https://doi.org/10.1073/pnas.2420725122}. Author version of 8 October 2024: \url{https://www.math.ucla.edu/~gladkovna/Papers/BunkBed6.pdf}
+
+\bibitem{Haggstrom2003} O.~H\"aggstr\"om. Probability on bunkbed graphs. \emph{Proceedings of FPSAC 2003}. \url{https://fpsac-archive.github.io/FPSAC03/ARTICLES/42.pdf}
+
+\bibitem{HPR2010} G.~Haggard, D.~J.~Pearce and G.~Royle. Computing Tutte polynomials. \emph{ACM Trans.\ Math.\ Software} 37(3) (2010) Article 24. \url{https://doi.org/10.1145/1824801.1824802}
+
+\bibitem{Hobbes2026} JoshuaHobbes. Half-integral flow polynomial values. Left to Solve, 2 December 2026. \url{https://lefttosolve.com/p/opg-half-integral-flow-polynomial-values}
+
+\bibitem{Hollom2025} L.~Hollom. The bunkbed conjecture is not robust to generalisation. \emph{European J.\ Combin.} 128 (2025) 104188. \url{https://doi.org/10.1016/j.ejc.2025.104188}
+
+\bibitem{Jackson2003} B.~Jackson. Zeros of chromatic and flow polynomials of graphs. \emph{J.\ Geom.} 76 (2003) 95--109. \url{https://doi.org/10.1007/s00022-003-1694-y}
+
+\bibitem{JacobsenSalas2013} J.~L.~Jacobsen and J.~Salas. Is the five-flow conjecture almost false? \emph{J.\ Combin.\ Theory Ser.\ B} 103(4) (2013) 532--565. \url{https://doi.org/10.1016/j.jctb.2013.06.001}
+
+\bibitem{JVW1990} F.~Jaeger, D.~L.~Vertigan and D.~J.~A.~Welsh. On the computational complexity of the Jones and Tutte polynomials. \emph{Math.\ Proc.\ Cambridge Philos.\ Soc.} 108 (1990) 35--53. \url{https://doi.org/10.1017/S0305004100068936}
+
+\bibitem{PerrettThomassen2018} T.~J.~Perrett and C.~Thomassen. Density of chromatic roots in minor-closed graph families. \emph{Combin.\ Probab.\ Comput.} 27(6) (2018) 988--998. \url{https://doi.org/10.1017/S0963548318000184}
+
+\bibitem{Schrijver1983} A.~Schrijver. Bounds on the number of Eulerian orientations. \emph{Combinatorica} 3 (1983) 375--380. \url{https://doi.org/10.1007/BF02579193}
+
+\bibitem{Sokal2004} A.~D.~Sokal. Chromatic roots are dense in the whole complex plane. \emph{Combin.\ Probab.\ Comput.} 13(2) (2004) 221--261. \url{https://doi.org/10.1017/S0963548303006023}
+
+\bibitem{Tutte1954} W.~T.~Tutte. A contribution to the theory of chromatic polynomials. \emph{Canad.\ J.\ Math.} 6 (1954) 80--91. \url{https://doi.org/10.4153/CJM-1954-010-9}
+
+\end{thebibliography}
+
+\end{document}

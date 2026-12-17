@@ -1,0 +1,55 @@
+name: verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PY: "uv run --no-project --python 3.12 --with python-flint==0.7.1 python3"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.10.4"
+      - name: Digests
+        run: sha256sum -c SHA256SUMS
+      - name: Default verifier as in README.md (assertions enabled, never -O)
+        run: |
+          set -euo pipefail
+          test -z "${PYTHONOPTIMIZE:-}"
+          $PY -I -B code/verify.py
+      - name: Results unchanged after the verifier (timings go to the console only)
+        run: git diff --exit-code && test -z "$(git status --porcelain)"
+      - name: Point certificates (Table 4)
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q && sudo apt-get install -y -q libgmp-dev
+          mkdir -p "$RUNNER_TEMP/build"
+          g++ -O2 -std=c++17 code/point_eval.cpp -lgmpxx -lgmp -o "$RUNNER_TEMP/build/point_eval"
+          $PY -I -B code/replay_points.py . "$RUNNER_TEMP/build/point_eval" "$RUNNER_TEMP/build/work" "$RUNNER_TEMP/points_replay.json"
+      - name: Negative controls
+        run: |
+          set -euo pipefail
+          for s in code/*.py; do
+            if $PY -I -B -O "$s" > "$RUNNER_TEMP/opt.txt" 2>&1; then echo "$s accepted -O"; exit 1; fi
+            grep -q 'refusing' "$RUNNER_TEMP/opt.txt"
+          done
+          cp -R . "$RUNNER_TEMP/altered"
+          cd "$RUNNER_TEMP/altered"
+          python3 - <<'EOF'
+          p = 'data/polynomials/A16_401.txt'
+          v = open(p).read().split()
+          v[2] = str(int(v[2]) + 1)
+          open(p, 'w').write(v[0] + '\n' + ' '.join(v[1:]) + '\n')
+          EOF
+          if $PY -I -B code/verify_intervals.py . "$RUNNER_TEMP/neg.json" 16 > out.txt 2>&1; then echo "altered coefficient accepted"; exit 1; fi
+          grep -q 'differs from shipped file' out.txt
+          echo "-O refused; altered coefficient rejected"

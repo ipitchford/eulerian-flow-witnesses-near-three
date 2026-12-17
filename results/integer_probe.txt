@@ -1,0 +1,40 @@
+N=4 q=2 states=2 eigenvector=True ratios=[Fraction(3, 1)] b(start)=3
+N=4 q=3 states=2 eigenvector=True ratios=[Fraction(5, 1)] b(start)=12
+N=4 q=4 states=2 eigenvector=False ratios=[Fraction(33, 5), Fraction(23, 3)] b(start)=27
+N=4 q=5 states=2 eigenvector=False ratios=[Fraction(8, 1), Fraction(21, 2)] b(start)=48
+N=8 q=2 states=11 eigenvector=True ratios=[Fraction(7, 1)] b(start)=105
+N=8 q=3 states=11 eigenvector=True ratios=[Fraction(11, 1)] b(start)=864
+N=8 q=4 states=11 eigenvector=False ratios=[Fraction(69, 5), Fraction(2749, 189), Fraction(137, 9), Fraction(325, 21)]... b(start)=3177
+N=8 q=5 states=11 eigenvector=False ratios=[Fraction(16, 1), Fraction(35, 2), Fraction(19, 1), Fraction(79, 4)]... b(start)=8160
+N=12 q=2 states=42 eigenvector=True ratios=[Fraction(11, 1)] b(start)=10395
+N=12 q=3 states=42 eigenvector=True ratios=[Fraction(17, 1)] b(start)=155520
+N=12 q=4 states=42 eigenvector=False ratios=[Fraction(21, 1), Fraction(1387, 63), Fraction(1153371, 50479), Fraction(757, 33)]... b(start)=873747
+N=12 q=5 states=42 eigenvector=False ratios=[Fraction(24, 1), Fraction(26, 1), Fraction(3320, 119), Fraction(28, 1)]... b(start)=3075840
+N=16 q=2 states=135 eigenvector=True ratios=[Fraction(15, 1)] b(start)=2027025
+N=16 q=3 states=135 eigenvector=True ratios=[Fraction(23, 1)] b(start)=52254720
+N=16 q=4 states=135 eigenvector=False ratios=[Fraction(141, 5), Fraction(5573, 189), Fraction(1541703, 50479), Fraction(3035, 99)]... b(start)=438493905
+N=16 q=5 states=135 eigenvector=False ratios=[Fraction(32, 1), Fraction(69, 2), Fraction(4388, 119), Fraction(37, 1)]... b(start)=2082723840
+N=20 q=2 states=385 eigenvector=True ratios=[Fraction(19, 1)] b(start)=654729075
+N=20 q=3 states=385 eigenvector=True ratios=[Fraction(29, 1)] b(start)=28217548800
+N=20 q=4 states=385 eigenvector=False ratios=[Fraction(177, 5), Fraction(6985, 189), Fraction(1930035, 50479), Fraction(3799, 99)]... b(start)=350659406475
+N=20 q=5 states=385 eigenvector=False ratios=[Fraction(40, 1), Fraction(43, 1), Fraction(5456, 119), Fraction(46, 1)]... b(start)=2240815104000
+N=4 q=2 A0,A1,A2=3,9,27 A0*A2-A1^2=0 pure_exponential_possible=True
+N=4 q=3 A0,A1,A2=12,60,300 A0*A2-A1^2=0 pure_exponential_possible=True
+N=4 q=4 A0,A1,A2=27,207,1539 A0*A2-A1^2=-1296 pure_exponential_possible=False
+N=4 q=5 A0,A1,A2=48,504,5112 A0*A2-A1^2=-8640 pure_exponential_possible=False
+N=8 q=2 A0,A1,A2=105,735,5145 A0*A2-A1^2=0 pure_exponential_possible=True
+N=8 q=3 A0,A1,A2=864,9504,104544 A0*A2-A1^2=0 pure_exponential_possible=True
+N=8 q=4 A0,A1,A2=3177,50841,818937 A0*A2-A1^2=16955568 pure_exponential_possible=False
+N=8 q=5 A0,A1,A2=8160,172320,3732000 A0*A2-A1^2=758937600 pure_exponential_possible=False
+N=12 q=2 A0,A1,A2=10395,114345,1257795 A0*A2-A1^2=0 pure_exponential_possible=True
+N=12 q=3 A0,A1,A2=155520,2643840,44945280 A0*A2-A1^2=0 pure_exponential_possible=True
+N=12 q=4 A0,A1,A2=873747,21469023,533085867 A0*A2-A1^2=4863228459120 pure_exponential_possible=False
+N=12 q=5 A0,A1,A2=3075840,99740160,3333450240 A0*A2-A1^2=305060069376000 pure_exponential_possible=False
+N=16 q=2 A0,A1,A2=2027025,30405375,456080625 A0*A2-A1^2=0 pure_exponential_possible=True
+N=16 q=3 A0,A1,A2=52254720,1201858560,27642746880 A0*A2-A1^2=0 pure_exponential_possible=True
+N=16 q=4 A0,A1,A2=438493905,14598845865,491148741105 A0*A2-A1^2=2239428832937866800 pure_exponential_possible=False
+N=16 q=5 A0,A1,A2=2082723840,92148295680,4192660776960 A0*A2-A1^2=240846156478808064000 pure_exponential_possible=False
+N=20 q=2 A0,A1,A2=654729075,12439852425,236357196075 A0*A2-A1^2=0 pure_exponential_possible=True
+N=20 q=3 A0,A1,A2=28217548800,818308915200,23730958540800 A0*A2-A1^2=0 pure_exponential_possible=True
+N=20 q=4 A0,A1,A2=350659406475,14769701683695,628173728161875 A0*A2-A1^2=2130938855088162394287600 pure_exponential_possible=False
+N=20 q=5 A0,A1,A2=2240815104000,126425998540800,7311194796441600 A0*A2-A1^2=399502621114179004661760000 pure_exponential_possible=False
